@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GirlsSpace Mahama - Safe Haven for Girls</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            background-color: #ec4899;
+        }
+
+        .hero-gradient {
+            background-image: url(./img/img-410-doc-3.webp);
+    background-size: cover;
+        
+        }
+
+        .safe-gradient {
+            background: linear-gradient(135deg, #f10404 0%, #c3ee06 100%);
+        }
+
+        .empowerment-gradient {
+            background: linear-gradient(135deg, #f10372 0%, #059669 100%);
+        }
+
+        .protection-gradient {
+            background: linear-gradient(135deg, #4a04ec 0%, #f1e205 100%);
+        }
+
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .text-gradient {
+            /* background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text; */
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ec4899;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-secondary {
+            border: 2px solid #ec4899;
+            color: #ec4899;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #ec4899;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .mobile-menu {
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+
+        }
+
+        .search-result-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .language-flag {
+            width: 32px;
+            height: 24px;
+            border-radius: 4px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            margin-right: 8px;
+        }
+
+        .stats-counter {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        @media (max-width: 768px) {
+            .stats-counter {
+                font-size: 2rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+
+        .protection-partner {
+            transition: all 0.3s ease;
+        }
+
+        .protection-partner:hover {
+            transform: scale(1.05);
+        }
+
+        .course-category {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .emergency-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 16px;
+            border-radius: 50%;
+            box-shadow: 0 10px 25px rgba(239, 68, 68, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .emergency-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body class="bg-red-400 h-7">
+    <!-- Emergency Help Button -->
+    <button onclick="emergencyHelp()" class="emergency-button" title="Emergency Help">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+        </svg>
+    </button>
+
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <!-- GirlsSpace Mahama Logo -->
+                        <div class="w-12 h-12 bg-gradient-to-r rounded-xl flex items-center justify-center mr-3 relative overflow-hidden">
+                            <svg viewBox="0 0 40 40" class="w-8 h-8 text-white">
+                                <!-- Girl silhouette -->
+                                <circle cx="20" cy="12" r="6" fill="currentColor"/>
+                                <path d="M8 32c0-6.627 5.373-12 12-12s12 5.373 12 12v4H8v-4z" fill="currentColor"/>
+                                <!-- Heart symbol -->
+                                <path d="M20 18c-1.5-2-4-2-4 0s2.5 3 4 5c1.5-2 4-3 4-5s-2.5-2-4 0z" fill="rgba(255,255,255,0.8)"/>
+                            </svg>
+                            <!-- Decorative elements -->
+                           
+                         
+                            <div class="absolute bottom-0 left-2 w-17h-17rounded-full"> <span> <img src="./ChatGPT Image Oct 29, 2025, 04_12_36 PM.png" alt=""></span></div> 
+
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold text-gradient">GirlsSpace</h1>
+                            <p class="text-xs text-gray-500 -mt-1">Mahama</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="search-container w-full">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="searchInput"
+                                placeholder="Search programs, stories, help..." 
+                                class="w-full px-4 py-2 pl-10 pr-4 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+                                oninput="handleSearch(this.value)"
+                            >
+                            <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <div id="searchResults" class="search-results"></div>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-6">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Home</a>
+                         <a href="#AboutUs" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">AboutUs</a>
+                        <a href="#chat" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Chat</a>
+                        <a href="#stories" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Stories</a>
+                        <a href="#programs" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Programs</a>
+                        <a href="#protection" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Protection</a>
+                        <a href="#support" class="nav-link text-gray-700 hover:text-pink-600 px-3 py-2 text-sm font-medium">Support</a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <div class="language-selector">
+                        <select onchange="changeLanguage(this.value)" class="bg-transparent border border-gray-300 rounded-lg px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500">
+                            <option value="en">🇺🇸 EN</option>
+                            <option value="fr">🇫🇷 FR</option>
+                            <option value="sw">🇰🇪 SW</option>
+                            <option value="rw">🇷🇼 RW</option>
+                            <option value="rw">🇸🇩 AR</option>
+                        </select>
+                    </div>
+                    <button onclick="joinChat()" class="btn-primary">Donate </button>
+                </div>
+                
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-700 hover:text-pink-600 focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu md:hidden fixed inset-y-0 right-0 w-80 bg-white shadow-xl z-50">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-xl font-bold text-gradient">Menu</h2>
+                    <button onclick="toggleMobileMenu()" class="text-gray-500 hover:text-gray-700">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Mobile Search -->
+                <div class="mb-6">
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            placeholder="Search..." 
+                            class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-pink-500"
+                        >
+                        <svg class="absolute left-3 top-2.5 h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <nav class="space-y-4">
+                    <a href="#home" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Home</a>
+                    <a href="#chat" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Chat Room</a>
+                    <a href="#stories" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Share Stories</a>
+                    <a href="#programs" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Programs</a>
+                    <a href="#protection" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Protection</a>
+                    <a href="#support" onclick="toggleMobileMenu()" class="block text-gray-700 hover:text-pink-600 py-2 text-lg font-medium">Get Support</a>
+                </nav>
+                
+                <div class="mt-8 space-y-3">
+                    <div class="language-selector">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Language</label>
+                        <select onchange="changeLanguage(this.value)" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-pink-500">
+                            <option value="en">🇺🇸 English</option>
+                            <option value="fr">🇫🇷 Français</option>
+                            <option value="sw">🇰🇪 Kiswahili</option>
+                            <option value="rw">🇷🇼 Kinyarwanda</option>
+                        </select>
+                    </div>
+                    <button onclick="joinChat(); toggleMobileMenu()" class="btn-primary w-full">Join Chat Room</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient w-full h-screen text-white section-padding relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight text-blue">
+                        Your Safe
+                        <span class="block text-yellow-300">Digital Space</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 opacity-90 leading-relaxed">
+                        Connect, learn, and grow in a secure environment designed specifically for girls in Mahama refugee camp. 
+                        Share your stories, access training, and build lasting friendships.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <button onclick="joinCommunity()" class="bg-white text-pink-600 px-8 py-4 rounded-full font-semibold text-lg hover:shadow-xl transform hover:scale-105 transition-all">
+                            Join Our Community
+                        </button>
+                        <button onclick="explorePrograms()" class="glass-effect px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/20 transition-all">
+                            Explore Programs
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="floating-animation">
+                        <svg viewBox="0 0 400 400" class="w-full h-auto max-w-md mx-auto">
+                            <!-- Safe Space Illustration -->
+                            <defs>
+                                <linearGradient id="safeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ec4899;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#be185d;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <!-- Protective Circle -->
+                            <circle cx="200" cy="200" r="180" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            <circle cx="200" cy="200" r="150" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+                            
+                            <!-- Girls Silhouettes -->
+                            <g transform="translate(200,200)">
+                                <!-- Center girl -->
+                                <g transform="translate(0,-20)">
+                                    <circle cx="0" cy="-15" r="12" fill="url(#safeGradient)"/>
+                                    <path d="M-15 10 Q-15 -5 0 -5 Q15 -5 15 10 L15 25 L-15 25 Z" fill="url(#safeGradient)"/>
+                                    <path d="M-5 -5 Q0 -10 5 -5" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+                                
+                                <!-- Surrounding girls -->
+                                <g transform="rotate(45)">
+                                    <g transform="translate(0,-60)">
+                                        <circle cx="0" cy="-10" r="8" fill="rgba(255,255,255,0.9)"/>
+                                        <path d="M-10 5 Q-10 -3 0 -3 Q10 -3 10 5 L10 15 L-10 15 Z" fill="rgba(255,255,255,0.9)"/>
+                                    </g>
+                                </g>
+                                
+                                <g transform="rotate(135)">
+                                    <g transform="translate(0,-60)">
+                                        <circle cx="0" cy="-10" r="8" fill="rgba(255,255,255,0.8)"/>
+                                        <path d="M-10 5 Q-10 -3 0 -3 Q10 -3 10 5 L10 15 L-10 15 Z" fill="rgba(255,255,255,0.8)"/>
+                                    </g>
+                                </g>
+                                
+                                <g transform="rotate(225)">
+                                    <g transform="translate(0,-60)">
+                                        <circle cx="0" cy="-10" r="8" fill="rgba(255,255,255,0.7)"/>
+                                        <path d="M-10 5 Q-10 -3 0 -3 Q10 -3 10 5 L10 15 L-10 15 Z" fill="rgba(255,255,255,0.7)"/>
+                                    </g>
+                                </g>
+                                
+                                <g transform="rotate(315)">
+                                    <g transform="translate(0,-60)">
+                                        <circle cx="0" cy="-10" r="8" fill="rgba(255,255,255,0.6)"/>
+                                        <path d="M-10 5 Q-10 -3 0 -3 Q10 -3 10 5 L10 15 L-10 15 Z" fill="rgba(255,255,255,0.6)"/>
+                                    </g>
+                                </g>
+                                
+                                <!-- Connection lines -->
+                                <g stroke="rgba(255,255,255,0.4)" stroke-width="2" fill="none">
+                                    <line x1="0" y1="-35" x2="42" y2="-42"/>
+                                    <line x1="0" y1="-35" x2="42" y2="42"/>
+                                    <line x1="0" y1="-35" x2="-42" y2="42"/>
+                                    <line x1="0" y1="-35" x2="-42" y2="-42"/>
+                                </g>
+                                
+                                <!-- Hearts floating around -->
+                                <g class="pulse-animation">
+                                    <path d="M-80,-80 c-5,-10 -20,-10 -20,0 s15,15 20,25 c5,-10 20,-15 20,-25 s-15,-10 -20,0 z" fill="url(#heartGradient)" opacity="0.8"/>
+                                    <path d="M80,80 c-3,-6 -12,-6 -12,0 s9,9 12,15 c3,-6 12,-9 12,-15 s-9,-6 -12,0 z" fill="url(#heartGradient)" opacity="0.6"/>
+                                    <path d="M-70,90 c-4,-8 -16,-8 -16,0 s12,12 16,20 c4,-8 16,-12 16,-20 s-12,-8 -16,0 z" fill="url(#heartGradient)" opacity="0.7"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <section class=" ">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="stats-counter text-gradient mb-2 text-black">1,200+</div>
+                    <p class="text-gray-900 font-extrabold text-lg">Active Girls</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter text-gradient mb-2 text-black">50+</div>
+                    <p class="text-gray-900 font-extrabold text-lg">Daily Stories</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter text-gradient mb-2 text-black">25</div>
+                    <p class="text-gray-900 font-extrabold text-lg">Training Programs</p>
+                </div>
+                <div class="text-center">
+                    <div class="stats-counter text-gradient mb-2 text-black">24/7</div>
+                    <p class="text-gray-900 font-extrabold text-lg">Safe Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Stats Section -->
+   
+    <!-- About US section -->
+     <section id="AboutUs" class="py-16 px-4 max-w-7xl mx-auto w-full   flex items-center justify-center">
+ <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-10">
+    <h2 class="text-4xl font-bold text-purple-800 mb-4">About Us</h2>
+    <p class="text-xl md:text-2xl mb-8 opacity-90 leading-relaxed font-bold">
+      Empowering girls in Mahama Refugee Camp through connection, education, and resources.
+    </p>
+  </div>
+  <div class="grid md:grid-cols-3 gap-8">
+    <!-- Our Mission -->
+    <div class="bg-orange-100 p-6 rounded-xl shadow-xl hover:shadow-lg transition duration-300">
+      <h3 class="text-2xl font-semibold text-purple-700 mb-4">Our Mission</h3>
+      <p class="text-xl md:text-1xl mb-8 opacity-90 leading-relaxed">
+        To provide a safe, empowering digital platform where girls in Mahama Refugee Camp can connect, learn, share their stories, and access essential resources for personal growth and protection.
+      </p>
+    </div>
+    <!-- Our Vision -->
+    <div class="bg-orange-500 p-6 rounded-xl shadow-xl hover:shadow-lg transition duration-300">
+      <h3 class="text-2xl font-semibold text-purple-700 mb-4">Our Vision</h3>
+      <p class="text-xl md:text-1xl mb-8 opacity-90 leading-relaxed">
+        A world where every girl has access to education, protection, and opportunities to thrive, regardless of their circumstances or location.
+      </p>
+    </div>
+    <!-- Our Values -->
+    <div class="bg-orange-500 p-6 rounded-xl shadow-xl hover:shadow-lg transition duration-300">
+      <h3 class="text-2xl font-semibold text-purple-700 mb-4">Our Values</h3>
+      <ul class="text-xl md:text-1xl mb-8 opacity-90 leading-relaxed">
+        <li><strong>Safety:</strong> Creating secure spaces for girls.</li>
+        <li><strong>Empowerment:</strong> Supporting girls to reach their potential.</li>
+        <li><strong>Inclusivity:</strong> Embracing diversity and ensuring every voice matters.</li>
+        <li><strong>Respect:</strong> Valuing every individual.</li>
+        <li><strong>Community:</strong> Building strong, supportive networks.</li>
+      </ul>
+    </div>
+  </div>
+ </div>
+      
+</section>
+
+     </section>
+
+    <!-- Chat Section -->
+    <section id="chat" class="section-padding bg-gradient-to-br from-pink-50 to-purple-50 w-full h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Safe <span class="text-gradient">Chat Rooms</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Connect with other girls in moderated, secure chat rooms. Share experiences, 
+                    make friends, and support each other in a safe digital environment.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- General Chat -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg card-hover">
+                    <div class="feature-icon safe-gradient">
+                        💬
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Confidence Corner</h3>
+                    <p class="text-gray-600 mb-6">
+                       Build self-esteem and share confidence tips
+                    </p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-gray-500">👥 245 online</span>
+                        <span class="text-sm text-green-600 font-medium">● Active</span>
+                    </div>
+                    <button onclick="joinGeneralChat()" class="btn-primary w-full">Join Chat</button>
+                </div>
+
+                <!-- Study Group -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg card-hover">
+                    <div class="feature-icon empowerment-gradient">
+                        📚
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Health & Wellness</h3>
+                    <p class="text-gray-600 mb-6">
+                   Discuss health topics in a safe space
+                    </p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-gray-500">👥 89 online</span>
+                        <span class="text-sm text-green-600 font-medium">● Active</span>
+                    </div>
+                    <button onclick="joinStudyGroup()" class="btn-primary w-full">Join Study</button>
+                </div>
+
+                <!-- Support Circle -->
+                <div class="feature-card bg-white rounded-3xl p-8 shadow-lg card-hover">
+                    <div class="feature-icon protection-gradient">
+                        🤝
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Dreams & Goals</h3>
+                    <p class="text-gray-600 mb-6">
+                      Share aspirations and support each other
+                    </p>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm text-gray-500">👥 Private</span>
+                        <span class="text-sm text-blue-600 font-medium">● Secure</span>
+                    </div>
+                    <button onclick="joinSupportCircle()" class="btn-primary w-full">Request Access</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section id="stories" class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Share Your <span class="text-gradient">Story</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Your voice matters. Share your experiences, inspire others, and connect through 
+                    the power of storytelling in a safe and supportive environment.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-6">Featured Stories</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="bg-gradient-to-r from-pink-50 to-purple-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    A
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-semibold text-gray-900">Amina's Journey</h4>
+                                    <p class="text-sm text-gray-600">2 days ago</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                "Learning English through GirlsSpace has opened so many doors for me. 
+                                I can now help translate for other girls and dream of becoming a teacher..."
+                            </p>
+                            <button onclick="readFullStory('amina')" class="text-pink-600 font-medium mt-4 hover:text-pink-800">
+                                Read full story →
+                            </button>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-full flex items-center justify-center text-white font-bold">
+                                    F
+                                </div>
+                                <div class="ml-4">
+                                    <h4 class="font-semibold text-gray-900">Fatima's Hope</h4>
+                                    <p class="text-sm text-gray-600">5 days ago</p>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 leading-relaxed">
+                                "The GBV training helped me understand my rights and gave me courage to speak up. 
+                                Now I help other girls know they're not alone..."
+                            </p>
+                            <button onclick="readFullStory('fatima')" class="text-blue-600 font-medium mt-4 hover:text-blue-800">
+                                Read full story →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-pink-500 to-purple-600 rounded-3xl p-8 text-white">
+                    <h3 class="text-2xl font-bold mb-6">Share Your Story</h3>
+                    <form onsubmit="submitStory(event)" class="space-y-4">
+                        <div>
+                            <label for="storyTitle" class="block text-sm font-medium mb-2">Story Title</label>
+                            <input type="text" id="storyTitle" name="storyTitle" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder="Give your story a title...">
+                        </div>
+                        
+                        <div>
+                            <label for="storyCategory" class="block text-sm font-medium mb-2">Category</label>
+                            <select id="storyCategory" name="storyCategory" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-white/50">
+                                <option value="" class="text-gray-900">Choose a category</option>
+                                <option value="education" class="text-gray-900">Education & Learning</option>
+                                <option value="friendship" class="text-gray-900">Friendship & Community</option>
+                                <option value="dreams" class="text-gray-900">Dreams & Aspirations</option>
+                                <option value="challenges" class="text-gray-900">Overcoming Challenges</option>
+                                <option value="culture" class="text-gray-900">Culture & Heritage</option>
+                                <option value="empowerment" class="text-gray-900">Empowerment</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="storyContent" class="block text-sm font-medium mb-2">Your Story</label>
+                            <textarea id="storyContent" name="storyContent" rows="6" required class="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-white/50" placeholder="Share your experience, thoughts, or message of hope..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="anonymous" name="anonymous" class="mr-2">
+                            <label for="anonymous" class="text-sm">Share anonymously</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-white text-pink-600 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Share My Story
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Programs Section -->
+    <section id="programs" class="section-padding bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Learning <span class="text-gradient">Programs</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Comprehensive training programs designed to empower, educate, and protect. 
+                    Build skills, gain knowledge, and prepare for a brighter future.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- GBV Training -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-red-200">
+                    <div class="feature-icon bg-gradient-to-r from-red-400 to-pink-500">
+                        🛡️
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">GBV Prevention & Response</h3>
+                    <p class="text-gray-600 mb-6">
+                        Essential training on gender-based violence prevention, recognition, 
+                        and response. Learn your rights and how to stay safe.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Understanding GBV types
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Safety planning
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Reporting procedures
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Support resources
+                        </li>
+                    </ul>
+                    <button onclick="enrollGBV()" class="btn-primary w-full">Start Training</button>
+                </div>
+
+                <!-- Language Courses -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-blue-200">
+                    <div class="feature-icon bg-gradient-to-r from-blue-400 to-indigo-500">
+                        🌍
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Language Learning</h3>
+                    <p class="text-gray-600 mb-6">
+                        Master new languages to expand opportunities and connect with more people. 
+                        Interactive lessons with native speakers.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2 mb-6">
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="language-flag bg-red-500">🇺🇸</span>
+                            English
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="language-flag bg-blue-500">🇫🇷</span>
+                            French
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="language-flag bg-green-500">🇰🇪</span>
+                            Swahili
+                        </div>
+                        <div class="flex items-center text-sm text-gray-600">
+                            <span class="language-flag bg-yellow-500">🇷🇼</span>
+                            Kinyarwanda
+                        </div>
+                    </div>
+                    <button onclick="enrollLanguage()" class="btn-primary w-full">Choose Language</button>
+                </div>
+
+                <!-- Life Skills -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-green-200">
+                    <div class="feature-icon bg-gradient-to-r from-green-400 to-emerald-500">
+                        💪
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Life Skills Training</h3>
+                    <p class="text-gray-600 mb-6">
+                        Essential skills for personal development, leadership, and future success. 
+                        Build confidence and prepare for opportunities.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Communication skills
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Leadership development
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Financial literacy
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Digital literacy
+                        </li>
+                    </ul>
+                    <button onclick="enrollLifeSkills()" class="btn-primary w-full">Start Learning</button>
+                </div>
+
+                <!-- Vocational Training -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-purple-200">
+                    <div class="feature-icon bg-gradient-to-r from-purple-400 to-violet-500">
+                        🎨
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Vocational Skills</h3>
+                    <p class="text-gray-600 mb-6">
+                        Learn practical skills that can lead to income-generating opportunities. 
+                        Hands-on training with experienced instructors.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Tailoring & sewing
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Hairdressing & beauty
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Crafts & jewelry making
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Computer basics
+                        </li>
+                    </ul>
+                    <button onclick="enrollVocational()" class="btn-primary w-full">Explore Skills</button>
+                </div>
+
+                <!-- Health & Wellness -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-teal-200">
+                    <div class="feature-icon bg-gradient-to-r from-teal-400 to-cyan-500">
+                        🏥
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Health & Wellness</h3>
+                    <p class="text-gray-600 mb-6">
+                        Comprehensive health education covering physical, mental, and reproductive health. 
+                        Age-appropriate and culturally sensitive content.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Reproductive health
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Mental health awareness
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Nutrition & hygiene
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            First aid basics
+                        </li>
+                    </ul>
+                    <button onclick="enrollHealth()" class="btn-primary w-full">Learn More</button>
+                </div>
+
+                <!-- Entrepreneurship -->
+                <div class="course-category rounded-3xl p-8 shadow-lg card-hover border border-orange-200">
+                    <div class="feature-icon bg-gradient-to-r from-orange-400 to-red-500">
+                        💼
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Entrepreneurship</h3>
+                    <p class="text-gray-600 mb-6">
+                        Learn to start and manage your own business. From idea development 
+                        to financial planning and marketing strategies.
+                    </p>
+                    <ul class="space-y-2 mb-6 text-sm text-gray-600">
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Business planning
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Marketing & sales
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Financial management
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Access to funding
+                        </li>
+                    </ul>
+                    <button onclick="enrollBusiness()" class="btn-primary w-full">Start Journey</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protection Partners Section -->
+    <section id="protection" class="section-padding bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Protection <span class="text-gradient">Partners</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Trusted organizations working together to ensure your safety, protection, and well-being. 
+                    Know who to contact and where to find help when you need it.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                <!-- UNHCR -->
+                <div class="protection-partner bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 shadow-lg card-hover border border-blue-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">🏛️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">UNHCR</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        UN Refugee Agency providing protection, assistance, and durable solutions for refugees.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Emergency: +250 788 123 456</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>mahama@unhcr.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-blue-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Block A, Office 1</span>
+                        </div>
+                    </div>
+                    <button onclick="contactUNHCR()" class="btn-primary w-full mt-6">Contact UNHCR</button>
+                </div>
+
+                <!-- UNICEF -->
+                <div class="protection-partner bg-gradient-to-br from-cyan-50 to-blue-50 rounded-3xl p-8 shadow-lg card-hover border border-cyan-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">👶</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Save The Children</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Child protection services, education support, and health programs for children and adolescents.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-cyan-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Hotline: +250 788 234 567</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-cyan-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>childprotection@savethechildren.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-cyan-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Block B, Office 3</span>
+                        </div>
+                    </div>
+                    <button onclick="contactSaveTheChildren()" class="btn-primary w-full mt-6">Contact Save The children </button>
+                </div>
+
+                <!-- WFP -->
+                <div class="protection-partner bg-gradient-to-br from-orange-50 to-red-50 rounded-3xl p-8 shadow-lg card-hover border border-orange-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-orange-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">🍽️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Alight</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Taking a collaborative, human-centered approach, we address essential needs such as healthcare, clean water, shelter, and protection, and provide livelihood programming and education.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Support: +250 788 345 678</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>nutrition@alight.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-orange-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Block C, Office 2</span>
+                        </div>
+                    </div>
+                    <button onclick="contactAlight()" class="btn-primary w-full mt-6">Contact Alight</button>
+                </div>
+                
+
+                <!-- Local NGO Partners -->
+                <div class="protection-partner bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-8 shadow-lg card-hover border border-green-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">🤝</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Local NGOs</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Community-based organizations providing specialized support and advocacy services.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Community: +250 788 456 789</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>support@localngo.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-green-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Community Center</span>
+                        </div>
+                    </div>
+                    <button onclick="contactNGO()" class="btn-primary w-full mt-6">Contact NGOs</button>
+                </div>
+
+                <!-- Health Services -->
+                <div class="protection-partner bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 shadow-lg card-hover border border-purple-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">🏥</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">Health Services</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Medical care, mental health support, and reproductive health services available 24/7.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-purple-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>Emergency: +250 788 567 890</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-purple-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>health@mahama.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-purple-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Health Center</span>
+                        </div>
+                    </div>
+                    <button onclick="contactHealth()" class="btn-primary w-full mt-6">Contact Health</button>
+                </div>
+
+                <!-- Legal Aid -->
+                <div class="protection-partner bg-gradient-to-br from-indigo-50 to-purple-50 rounded-3xl p-8 shadow-lg card-hover border border-indigo-200">
+                    <div class="w-20 h-20 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 mx-auto">
+                        <span class="text-3xl text-white">⚖️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4 text-center">PFR</h3>
+                    <p class="text-gray-600 mb-6 text-center">
+                        Free legal assistance, documentation support, and rights advocacy services.
+                    </p>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-indigo-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                            </svg>
+                            <span>PFR: +250 788 678 901</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-indigo-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                            </svg>
+                            <span>legal@pfr.org</span>
+                        </div>
+                        <div class="flex items-center">
+                            <svg class="w-4 h-4 text-indigo-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                            </svg>
+                            <span>Block D, Office 1</span>
+                        </div>
+                    </div>
+                    <button onclick="contacPFR()" class="btn-primary w-full mt-6">Contact PFR</button>
+                </div>
+            </div>
+            
+            <!-- Emergency Contacts -->
+            <div class="bg-gradient-to-r from-red-500 to-pink-600 rounded-3xl p-8 text-white text-center">
+                <h3 class="text-3xl font-bold mb-4">🚨 Emergency Contacts</h3>
+                <p class="text-xl mb-8 opacity-90">
+                    If you are in immediate danger or need urgent help, contact these numbers immediately:
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="font-bold text-lg mb-2">Police Emergency</h4>
+                        <p class="text-2xl font-bold">112</p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="font-bold text-lg mb-2">GBV Hotline</h4>
+                        <p class="text-2xl font-bold">3512</p>
+                    </div>
+                    <div class="glass-effect rounded-2xl p-6">
+                        <h4 class="font-bold text-lg mb-2">Camp Security</h4>
+                        <p class="text-2xl font-bold">+250 788 999 000</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support & Donations Section -->
+    <section id="support" class="section-padding bg-gradient-to-br from-pink-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
+                    Support Our <span class="text-gradient">Mission</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Help us continue providing safe spaces, education, and empowerment opportunities 
+                    for girls in Mahama refugee camp. Every contribution makes a difference.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h3 class="text-3xl font-bold text-gray-900 mb-8">How Your Support Helps</h3>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-pink-400 to-purple-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-2xl">📚</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">$25 - Educational Materials</h4>
+                                <p class="text-gray-600">Provides books, notebooks, and learning supplies for one girl for a month.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-2xl">💻</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">$50 - Digital Access</h4>
+                                <p class="text-gray-600">Covers internet access and device usage for online learning and communication.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-emerald-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-2xl">🛡️</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">$100 - Safety Programs</h4>
+                                <p class="text-gray-600">Funds GBV prevention training and safety workshops for 10 girls.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-xl flex items-center justify-center mr-4 flex-shrink-0">
+                                <span class="text-2xl">🎓</span>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-gray-900 mb-2">$250 - Vocational Training</h4>
+                                <p class="text-gray-600">Sponsors complete vocational training program for one girl including materials and certification.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-8 shadow-lg">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-6">Make a Donation</h3>
+                    <form onsubmit="processDonation(event)" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-3">Donation Amount</label>
+                            <div class="grid grid-cols-2 gap-3 mb-4">
+                                <button type="button" onclick="selectAmount(25)" class="amount-btn border-2 border-gray-300 rounded-lg py-3 px-4 text-center hover:border-pink-500 hover:text-pink-600 transition-colors">
+                                    $25
+                                </button>
+                                <button type="button" onclick="selectAmount(50)" class="amount-btn border-2 border-gray-300 rounded-lg py-3 px-4 text-center hover:border-pink-500 hover:text-pink-600 transition-colors">
+                                    $50
+                                </button>
+                                <button type="button" onclick="selectAmount(100)" class="amount-btn border-2 border-gray-300 rounded-lg py-3 px-4 text-center hover:border-pink-500 hover:text-pink-600 transition-colors">
+                                    $100
+                                </button>
+                                <button type="button" onclick="selectAmount(250)" class="amount-btn border-2 border-gray-300 rounded-lg py-3 px-4 text-center hover:border-pink-500 hover:text-pink-600 transition-colors">
+                                    $250
+                                </button>
+                            </div>
+                            <input type="number" id="customAmount" name="amount" placeholder="Custom amount" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" min="1">
+                        </div>
+                        
+                        <div>
+                            <label for="donorName" class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                            <input type="text" id="donorName" name="donorName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Your full name">
+                        </div>
+                        
+                        <div>
+                            <label for="donorEmail" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                            <input type="email" id="donorEmail" name="donorEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="your@email.com">
+                        </div>
+                        
+                        <div>
+                            <label for="donationType" class="block text-sm font-medium text-gray-700 mb-2">Donation Type</label>
+                            <select id="donationType" name="donationType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500">
+                                <option value="">Select donation type</option>
+                                <option value="general">General Support</option>
+                                <option value="education">Education Programs</option>
+                                <option value="safety">Safety & Protection</option>
+                                <option value="vocational">Vocational Training</option>
+                                <option value="technology">Technology Access</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Message (Optional)</label>
+                            <textarea id="message" name="message" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-pink-500" placeholder="Leave a message of support..."></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" id="anonymous" name="anonymous" class="mr-2">
+                            <label for="anonymous" class="text-sm text-gray-600">Make this donation anonymous</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full btn-primary text-lg py-4">
+                            Donate Now
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6 text-center text-sm text-gray-500">
+                        <p>🔒 Secure donation processing</p>
+                        <p>Tax-deductible receipt will be sent to your email</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="md:col-span-2">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-pink-500 to-rose-600 rounded-xl flex items-center justify-center mr-4 relative overflow-hidden">
+                            <svg viewBox="0 0 40 40" class="w-8 h-8 text-white">
+                                <circle cx="20" cy="12" r="6" fill="currentColor"/>
+                                <path d="M8 32c0-6.627 5.373-12 12-12s12 5.373 12 12v4H8v-4z" fill="currentColor"/>
+                                <path d="M20 18c-1.5-2-4-2-4 0s2.5 3 4 5c1.5-2 4-3 4-5s-2.5-2-4 0z" fill="rgba(255,255,255,0.8)"/>
+                            </svg>
+                            <div class="absolute top-1 right-1 w-2 h-2 bg-yellow-300 rounded-full"></div>
+                            <div class="absolute bottom-1 left-1 w-1.5 h-1.5 bg-blue-300 rounded-full"></div>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-bold text-gradient bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">GirlsSpace Mahama</h3>
+                            <p class="text-gray-400 text-sm">Empowering Girls, Building Futures</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-6 max-w-md leading-relaxed">
+                        A safe digital haven where girls in Mahama refugee camp can connect, learn, grow, and thrive. 
+                        Together, we're building a brighter future through education, protection, and empowerment.
+                    </p>
+                    <div class="flex space-x-4">
+                        <button onclick="followSocial('facebook')" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <span class="text-blue-400">📘</span>
+                        </button>
+                        <button onclick="followSocial('twitter')" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <span class="text-blue-400">🐦</span>
+                        </button>
+                        <button onclick="followSocial('instagram')" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <span class="text-pink-400">📷</span>
+                        </button>
+                        <button onclick="followSocial('youtube')" class="w-10 h-10 bg-gray-800 rounded-lg flex items-center justify-center hover:bg-gray-700 transition-colors">
+                            <span class="text-red-400">📺</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="scrollToSection('chat')" class="hover:text-white transition-colors text-left">Join Chat Rooms</button></li>
+                        <li><button onclick="scrollToSection('stories')" class="hover:text-white transition-colors text-left">Share Your Story</button></li>
+                        <li><button onclick="scrollToSection('programs')" class="hover:text-white transition-colors text-left">Learning Programs</button></li>
+                        <li><button onclick="scrollToSection('protection')" class="hover:text-white transition-colors text-left">Protection Partners</button></li>
+                        <li><button onclick="scrollToSection('support')" class="hover:text-white transition-colors text-left">Support & Donate</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Get Help</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><button onclick="emergencyHelp()" class="hover:text-white transition-colors text-left">🚨 Emergency Help</button></li>
+                        <li><button onclick="contactSupport()" class="hover:text-white transition-colors text-left">💬 24/7 Support Chat</button></li>
+                        <li><button onclick="reportIssue()" class="hover:text-white transition-colors text-left">⚠️ Report an Issue</button></li>
+                        <li><button onclick="safetyResources()" class="hover:text-white transition-colors text-left">🛡️ Safety Resources</button></li>
+                        <li><button onclick="privacyPolicy()" class="hover:text-white transition-colors text-left">🔒 Privacy & Safety</button></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 mb-4 md:mb-0">
+                        © 2024 GirlsSpace Mahama. All rights reserved. 
+                        <span class="text-gray-300">Protecting and empowering girls, always.</span>
+                    </p>
+                    <div class="flex space-x-6 text-sm text-gray-400">
+                        <button onclick="privacyPolicy()" class="hover:text-white transition-colors">Privacy Policy</button>
+                        <button onclick="termsOfService()" class="hover:text-white transition-colors">Terms of Service</button>
+                        <button onclick="communityGuidelines()" class="hover:text-white transition-colors">Community Guidelines</button>
+                    </div>
+                </div>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-gray-500 text-sm">
+                        🌟 Available in: English, Français, Kiswahili, Kinyarwanda , Arabic .
+                    </p>
+                    <p class="text-gray-500 text-sm mt-2">
+                        Supported by UNHCR, PFR, Save The Children , Alight , and local protection partners
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-8 text-center transform transition-all">
+            <div class="w-16 h-16 bg-gradient-to-r from-green-400 to-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h2 id="successTitle" class="text-2xl font-bold text-gray-900 mb-4">Success!</h2>
+            <p id="successMessage" class="text-gray-600 mb-6">Your action was completed successfully.</p>
+            <button onclick="closeModal('successModal')" class="btn-primary">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchData = [
+            { title: 'GBV Training', category: 'programs', description: 'Gender-based violence prevention and response training' },
+            { title: 'English Classes', category: 'programs', description: 'Learn English with native speakers' },
+            { title: 'Chat Rooms', category: 'chat', description: 'Safe spaces to connect with other girls' },
+            { title: 'Share Stories', category: 'stories', description: 'Tell your story and inspire others' },
+            { title: 'UNHCR Contact', category: 'protection', description: 'UN Refugee Agency support services' },
+            { title: 'Emergency Help', category: 'protection', description: 'Immediate assistance and safety support' },
+            { title: 'Vocational Training', category: 'programs', description: 'Learn practical skills for income generation' },
+            { title: 'Health Services', category: 'protection', description: 'Medical and mental health support' },
+            { title: 'Donate', category: 'support', description: 'Support our mission and programs' },
+            { title: 'Life Skills', category: 'programs', description: 'Essential skills for personal development' }
+        ];
+
+        function handleSearch(query) {
+            const resultsContainer = document.getElementById('searchResults');
+            
+            if (query.length < 2) {
+                resultsContainer.classList.remove('active');
+                return;
+            }
+
+            const filteredResults = searchData.filter(item => 
+                item.title.toLowerCase().includes(query.toLowerCase()) ||
+                item.description.toLowerCase().includes(query.toLowerCase())
+            );
+
+            if (filteredResults.length > 0) {
+                resultsContainer.innerHTML = filteredResults.map(item => `
+                    <div class="search-result-item" onclick="selectSearchResult('${item.category}', '${item.title}')">
+                        <div class="font-medium text-gray-900">${item.title}</div>
+                        <div class="text-sm text-gray-600">${item.description}</div>
+                    </div>
+                `).join('');
+                resultsContainer.classList.add('active');
+            } else {
+                resultsContainer.innerHTML = '<div class="search-result-item">No results found</div>';
+                resultsContainer.classList.add('active');
+            }
+        }
+
+        function selectSearchResult(category, title) {
+            document.getElementById('searchInput').value = title;
+            document.getElementById('searchResults').classList.remove('active');
+            
+            // Navigate to relevant section
+            if (category === 'programs') {
+                scrollToSection('programs');
+            } else if (category === 'chat') {
+                scrollToSection('chat');
+            } else if (category === 'stories') {
+                scrollToSection('stories');
+            } else if (category === 'protection') {
+                scrollToSection('protection');
+            } else if (category === 'support') {
+                scrollToSection('support');
+            }
+        }
+
+        // Close search results when clicking outside
+        document.addEventListener('click', function(event) {
+            const searchContainer = document.querySelector('.search-container');
+            if (!searchContainer.contains(event.target)) {
+                document.getElementById('searchResults').classList.remove('active');
+            }
+        });
+
+        // Navigation Functions
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        function changeLanguage(lang) {
+            const languages = {
+                'en': 'English',
+                'fr': 'Français', 
+                'sw': 'Kiswahili',
+                'rw': 'Kinyarwanda'
+            };
+            
+            showSuccess('Language Changed', `Interface language changed to ${languages[lang]}. The platform now supports multilingual content and communication in your preferred language.`);
+        }
+
+        // Hero Section Functions
+        function joinCommunity() {
+            showSuccess('Welcome to GirlsSpace!', 'You\'re now part of our safe community! Here you can:\n\n• Join moderated chat rooms\n• Share your stories safely\n• Access free training programs\n• Connect with protection partners\n• Learn new skills and languages\n\nYour safety and privacy are our top priorities. All interactions are monitored by trained moderators.');
+        }
+
+        function explorePrograms() {
+            scrollToSection('programs');
+        }
+
+        // Chat Functions
+        function joinChat() {
+            showSuccess('Joining Chat Room', 'Welcome to our safe chat environment! Please remember:\n\n✅ Be respectful and kind\n✅ No sharing of personal information\n✅ Report any inappropriate behavior\n✅ Moderators are always present\n\nYou can now connect with other girls in a secure, monitored space.');
+        }
+
+        function joinGeneralChat() {
+            showSuccess('General Chat Room', 'You\'ve joined the General Chat! This is a space for:\n\n💬 Daily conversations\n🌟 Sharing positive experiences\n🤝 Making new friends\n📚 Discussing hobbies and interests\n\nRemember: Our moderators ensure this remains a safe space for everyone.');
+        }
+
+        function joinStudyGroup() {
+            showSuccess('Study Group', 'Welcome to the Study Group! Here you can:\n\n📖 Get homework help\n🗣️ Practice languages together\n🧮 Work on math problems\n📝 Share study tips\n👥 Form study partnerships\n\nOur volunteer tutors are also available to help!');
+        }
+
+        function joinSupportCircle() {
+            showSuccess('Support Circle Access', 'Your request for Support Circle access has been received. This private space offers:\n\n🤗 Emotional support\n👂 Active listening\n💪 Peer encouragement\n🧠 Mental health resources\n\nA trained counselor will contact you within 24 hours to verify your request and provide access.');
+        }
+
+        // Story Functions
+        function readFullStory(storyId) {
+            const stories = {
+                'amina': 'Amina\'s Journey to Education\n\n"When I first arrived at Mahama camp, I felt lost and scared. I didn\'t speak English well, and I missed my school back home. But then I discovered GirlsSpace Mahama.\n\nThrough the English language program, I not only learned to communicate better, but I also found my voice. The teachers were patient and understanding. They knew our struggles as refugee girls.\n\nNow, I help translate for other girls who are just starting their English journey. I\'ve also joined the leadership training program and dream of becoming a teacher myself one day.\n\nGirlsSpace didn\'t just teach me English - it gave me hope and a community of sisters who support each other. Every girl deserves this chance to learn and grow."',
+                'fatima': 'Fatima\'s Story of Courage\n\n"I used to be afraid to speak up when I saw things that weren\'t right. I thought it was normal to feel unsafe sometimes, that it was just part of life in the camp.\n\nBut the GBV training program opened my eyes. I learned about my rights, about what behavior is acceptable and what isn\'t. Most importantly, I learned that I have a voice and the right to use it.\n\nWhen I completed the training, I became a peer educator. Now I help other girls understand their rights too. I\'ve helped three girls report incidents and get the support they needed.\n\nIt\'s not always easy, but knowing that I can make a difference in another girl\'s life gives me strength. We protect each other here, and that makes us all stronger."'
+            };
+            
+            showSuccess('Inspiring Story', stories[storyId] || 'Story not found.');
+        }
+
+        function submitStory(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const title = formData.get('storyTitle');
+            const category = formData.get('storyCategory');
+            const isAnonymous = formData.get('anonymous');
+            
+            showSuccess('Story Submitted!', `Thank you for sharing "${title}"! Your story in the ${category} category has been submitted for review.\n\n${isAnonymous ? 'Your story will be published anonymously as requested.' : 'Your story will be published with your chosen name.'}\n\nOur moderation team will review it within 24 hours to ensure it meets our community guidelines. Once approved, it will inspire other girls in our community!`);
+            event.target.reset();
+        }
+
+        // Program Enrollment Functions
+        function enrollGBV() {
+            showSuccess('GBV Training Enrollment', 'You\'ve enrolled in our Gender-Based Violence Prevention & Response program!\n\n📅 Next session: Tomorrow at 2:00 PM\n📍 Location: Community Center, Room A\n⏱️ Duration: 2 weeks (6 sessions)\n\nWhat to expect:\n• Understanding different types of GBV\n• Learning your rights and protections\n• Safety planning techniques\n• How to report incidents safely\n• Supporting other survivors\n\nA confirmation SMS will be sent to your registered number.');
+        }
+
+        function enrollLanguage() {
+            showSuccess('Language Course Selection', 'Choose your language course:\n\n🇺🇸 English - Beginner to Advanced\n🇫🇷 French - Conversation & Writing\n🇰🇪 Kiswahili - Cultural Integration\n🇷🇼 Kinyarwanda - Community Connection\n\nAll courses include:\n• Interactive group sessions\n• One-on-one tutoring\n• Cultural exchange activities\n• Certification upon completion\n\nClasses start every Monday. Register at the Education Center!');
+        }
+
+        function enrollLifeSkills() {
+            showSuccess('Life Skills Training', 'Welcome to Life Skills Training! This comprehensive program covers:\n\n💬 Communication & Public Speaking\n👑 Leadership Development\n💰 Financial Literacy & Budgeting\n💻 Digital Literacy & Online Safety\n🎯 Goal Setting & Time Management\n🤝 Conflict Resolution\n\n📅 Program Duration: 8 weeks\n📍 Location: Skills Development Center\n🎓 Certificate provided upon completion\n\nYour journey to personal empowerment starts here!');
+        }
+
+        function enrollVocational() {
+            showSuccess('Vocational Skills Programs', 'Explore our hands-on vocational training:\n\n✂️ Tailoring & Fashion Design\n💇 Hairdressing & Beauty Services\n🎨 Arts, Crafts & Jewelry Making\n💻 Computer Skills & Digital Marketing\n🍳 Culinary Arts & Food Service\n📱 Mobile Phone Repair\n\nEach program includes:\n• Professional equipment training\n• Business skills development\n• Internship opportunities\n• Startup support\n• Industry certification\n\nStart your path to economic independence!');
+        }
+
+        function enrollHealth() {
+            showSuccess('Health & Wellness Program', 'Join our comprehensive health education program:\n\n🏥 Reproductive Health Education\n🧠 Mental Health & Stress Management\n🥗 Nutrition & Healthy Living\n🩹 First Aid & Emergency Response\n💊 Understanding Medications\n🏃 Physical Fitness & Self-Care\n\nAge-appropriate sessions available:\n• 13-15 years: Basic health awareness\n• 16-18 years: Comprehensive education\n• 19+ years: Advanced topics & peer education\n\nAll sessions are culturally sensitive and led by female health educators.');
+        }
+
+        function enrollBusiness() {
+            showSuccess('Entrepreneurship Program', 'Start your business journey with us!\n\n📋 Business Plan Development\n💡 Idea Generation & Validation\n📊 Market Research & Analysis\n💰 Financial Planning & Management\n📢 Marketing & Customer Relations\n🤝 Networking & Partnerships\n\nProgram Benefits:\n• Mentorship from successful entrepreneurs\n• Access to microfinance opportunities\n• Business incubation support\n• Market linkage assistance\n• Ongoing business coaching\n\nTurn your dreams into reality!');
+        }
+
+        // Protection Partner Functions
+        function contactUNHCR() {
+            showSuccess('UNHCR Contact Information', 'United Nations High Commissioner for Refugees\n\n📞 Emergency: +250 788 123 456\n📧 Email: mahama@unhcr.org\n📍 Location: Block A, Office 1\n🕒 Hours: 24/7 Emergency, 8AM-5PM Regular\n\nServices Available:\n• Protection & Legal Assistance\n• Documentation Support\n• Resettlement Information\n• Emergency Response\n• Community Services\n\nFor immediate protection concerns, call the emergency line.');
+        }
+
+        function contactUNICEF() {
+            showSuccess('UNICEF Contact Information', 'United Nations Children\'s Fund\n\n📞 Hotline: +250 788 234 567\n📧 Email: childprotection@unicef.org\n📍 Location: Block B, Office 3\n🕒 Hours: 8AM-6PM Daily\n\nSpecialized Services:\n• Child Protection Services\n• Education Support Programs\n• Health & Nutrition\n• Adolescent Development\n• Emergency Child Care\n\nDedicated support for children and adolescents under 18.');
+        }
+
+        function contactWFP() {
+            showSuccess('WFP Contact Information', 'World Food Programme\n\n📞 Support: +250 788 345 678\n📧 Email: nutrition@wfp.org\n📍 Location: Block C, Office 2\n🕒 Hours: 7AM-4PM Daily\n\nServices:\n• Food Distribution\n• Nutrition Programs\n• School Feeding\n• Livelihood Support\n• Emergency Food Assistance\n\nFor food-related concerns or nutrition support.');
+        }
+
+        function contactNGO() {
+            showSuccess('Local NGO Partners', 'Community-Based Organizations\n\n📞 Community Line: +250 788 456 789\n📧 Email: support@localngo.org\n📍 Location: Community Center\n🕒 Hours: 8AM-5PM Daily\n\nServices Include:\n• Psychosocial Support\n• Legal Aid & Advocacy\n• Skills Training Programs\n• Women\'s Empowerment\n• Community Mediation\n\nGrassroots support from local community leaders.');
+        }
+
+        function contactHealth() {
+            showSuccess('Health Services', 'Mahama Health Center\n\n📞 Emergency: +250 788 567 890\n📧 Email: health@mahama.org\n📍 Location: Health Center Complex\n🕒 Hours: 24/7 Emergency, 7AM-7PM Regular\n\nServices Available:\n• General Medical Care\n• Reproductive Health\n• Mental Health Counseling\n• Emergency Treatment\n• Health Education\n• Vaccination Programs\n\nFemale doctors and counselors available upon request.');
+        }
+
+        function contactLegal() {
+            showSuccess('Legal Aid Services', 'Free Legal Assistance Program\n\n📞 Legal Aid: +250 788 678 901\n📧 Email: legal@mahama.org\n📍 Location: Block D, Office 1\n🕒 Hours: 9AM-5PM Mon-Fri\n\nLegal Support:\n• Documentation Assistance\n• Rights Education\n• Legal Representation\n• Family Law Issues\n• Immigration Matters\n• Advocacy Services\n\nConfidential consultations available in multiple languages.');
+        }
+
+        // Emergency Functions
+        function emergencyHelp() {
+            showSuccess('🚨 Emergency Help Available', 'If you are in immediate danger:\n\n🚔 Police Emergency: 112\n🆘 GBV Hotline: 3512\n📞 Camp Security: +250 788 999 000\n🏥 Medical Emergency: +250 788 567 890\n\n24/7 Support Available:\n• Crisis counseling\n• Safe shelter arrangements\n• Medical assistance\n• Legal protection\n• Family tracing\n\nYour safety is our priority. Don\'t hesitate to reach out for help.');
+        }
+
+        // Support Functions
+        function selectAmount(amount) {
+            document.getElementById('customAmount').value = amount;
+            
+            // Update button styles
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                btn.classList.remove('border-pink-500', 'text-pink-600', 'bg-pink-50');
+                btn.classList.add('border-gray-300');
+            });
+            
+            event.target.classList.remove('border-gray-300');
+            event.target.classList.add('border-pink-500', 'text-pink-600', 'bg-pink-50');
+        }
+
+        function processDonation(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const amount = formData.get('amount');
+            const name = formData.get('donorName');
+            const type = formData.get('donationType');
+            const isAnonymous = formData.get('anonymous');
+            
+            showSuccess('Thank You for Your Donation!', `Dear ${name},\n\nYour generous donation of $${amount} for ${type} has been processed successfully!\n\n${isAnonymous ? 'Your donation will remain anonymous as requested.' : 'Your name will be included in our donor recognition.'}\n\nImpact of your donation:\n• Directly supports girls in Mahama camp\n• Funds essential programs and services\n• Creates lasting positive change\n\nA tax-deductible receipt has been sent to your email. Thank you for believing in our mission!`);
+            event.target.reset();
+        }
+
+        // Footer Functions
+        function followSocial(platform) {
+            const messages = {
+                'facebook': 'Follow GirlsSpace Mahama on Facebook for daily updates, success stories, and community highlights! 📘',
+                'twitter': 'Follow @GirlsSpaceMahama on Twitter for real-time updates and advocacy messages! 🐦',
+                'instagram': 'Follow us on Instagram for inspiring photos and stories from our community! 📷',
+                'youtube': 'Subscribe to our YouTube channel for educational videos and program highlights! 📺'
+            };
+            
+            showSuccess('Social Media', messages[platform] || 'Social media coming soon!');
+        }
+
+        function contactSupport() {
+            showSuccess('24/7 Support Chat', 'Our support team is here for you!\n\n💬 Live Chat: Available now\n📞 Phone Support: +250 788 111 222\n📧 Email: support@girlsspace.org\n\nSupport Services:\n• Technical help with platform\n• Program information\n• Safety concerns\n• General questions\n• Crisis support referrals\n\nAverage response time: Under 5 minutes');
+        }
+
+        function reportIssue() {
+            showSuccess('Report an Issue', 'Your safety and well-being are our top priority.\n\n📝 Report Types:\n• Technical problems\n• Inappropriate behavior\n• Safety concerns\n• Content issues\n• Harassment or bullying\n\n🔒 All reports are:\n• Completely confidential\n• Investigated promptly\n• Handled by trained staff\n• Followed up within 24 hours\n\nTo report: Email report@girlsspace.org or use the emergency button.');
+        }
+
+        function safetyResources() {
+            showSuccess('Safety Resources', 'Your Digital Safety Toolkit:\n\n🔐 Password Security\n• Use strong, unique passwords\n• Enable two-factor authentication\n• Never share login details\n\n👥 Online Interactions\n• Never share personal information\n• Report suspicious behavior\n• Trust your instincts\n\n📱 Device Safety\n• Keep software updated\n• Use secure networks\n• Log out when finished\n\n🆘 Emergency Contacts\n• Save important numbers\n• Know reporting procedures\n• Have a safety plan');
+        }
+
+        function privacyPolicy() {
+            showSuccess('Privacy & Safety Policy', 'GirlsSpace Mahama Privacy Commitment:\n\n🔒 Data Protection\n• All personal information encrypted\n• No data sharing without consent\n• Regular security audits\n• GDPR compliant practices\n\n👤 User Privacy\n• Anonymous options available\n• Right to delete account\n• Control over shared information\n• Safe communication channels\n\n🛡️ Safety Measures\n• 24/7 content moderation\n• Trained safety staff\n• Clear reporting procedures\n• Zero tolerance for abuse\n\nFull policy available at: privacy.girlsspace.org');
+        }
+
+        function termsOfService() {
+            showSuccess('Terms of Service', 'GirlsSpace Mahama Community Guidelines:\n\n✅ Respectful Communication\n• Be kind and supportive\n• Respect cultural differences\n• Use appropriate language\n\n🚫 Prohibited Activities\n• Sharing personal information\n• Harassment or bullying\n• Inappropriate content\n• Spam or commercial posts\n\n⚖️ Consequences\n• Warning for minor violations\n• Temporary suspension\n• Permanent ban for serious violations\n\n📋 User Rights\n• Appeal process available\n• Fair treatment guaranteed\n• Support throughout process');
+        }
+
+        function communityGuidelines() {
+            showSuccess('Community Guidelines', 'Building a Safe Community Together:\n\n🤝 Respect & Kindness\n• Treat everyone with dignity\n• Celebrate our diversity\n• Support each other\'s growth\n\n💬 Healthy Communication\n• Listen actively\n• Share constructively\n• Ask for help when needed\n\n🛡️ Safety First\n• Report concerning behavior\n• Protect personal information\n• Look out for each other\n\n🌟 Positive Environment\n• Share inspiring stories\n• Encourage learning\n• Build lasting friendships\n\nTogether, we create a space where every girl can thrive!');
+        }
+
+        // Modal Functions
+        function showSuccess(title, message) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('successModal');
+            if (event.target === modal) {
+                closeModal('successModal');
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal('successModal');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobileMenu a').forEach(link => {
+            link.addEventListener('click', () => {
+                toggleMobileMenu();
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                navbar.classList.add('bg-white/98');
+            } else {
+                navbar.classList.remove('bg-white/98');
+            }
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll('.card-hover, .feature-card, .protection-partner');
+            animatedElements.forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'995ae127b13c740d',t:'MTc2MTY1OTE4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
